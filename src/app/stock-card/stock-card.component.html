@@ -1,0 +1,47 @@
+<article
+  class="card"
+  [class.card--up]="enabled() && trend() === 'up'"
+  [class.card--down]="enabled() && trend() === 'down'"
+  [class.card--off]="!enabled()"
+>
+  <header class="card__header">
+    <div class="card__title-block">
+      <span class="card__symbol">{{ symbol() }}</span>
+      <h2 class="card__name">{{ name() || symbol() }}</h2>
+    </div>
+    <button
+      type="button"
+      class="card__switch"
+      role="switch"
+      [attr.aria-checked]="enabled()"
+      [attr.aria-label]="enabled() ? 'Live updates on, click to pause' : 'Updates paused, click to resume'"
+      (click)="onSwitchClick($event)"
+    >
+      <span class="card__switch-track">
+        <span class="card__switch-thumb"></span>
+      </span>
+      <span class="card__switch-label">{{ enabled() ? 'ON' : 'OFF' }}</span>
+    </button>
+  </header>
+
+  <div class="card__price">{{ (currentPrice() | currency:'USD' : 'symbol' : '1.2-2' : 'en-US') ?? '—' }}</div>
+
+  <dl class="card__stats">
+    <div class="card__row">
+      <dt>Day high</dt>
+      <dd>{{ (dayHigh() | currency:'USD' : 'symbol' : '1.2-2' : 'en-US') ?? '—' }}</dd>
+    </div>
+    <div class="card__row">
+      <dt>Day low</dt>
+      <dd>{{ (dayLow() | currency:'USD' : 'symbol' : '1.2-2' : 'en-US') ?? '—' }}</dd>
+    </div>
+    <div class="card__row card__row--desktop-only">
+      <dt>52-week high</dt>
+      <dd>{{ (week52High() | currency:'USD' : 'symbol' : '1.2-2' : 'en-US') ?? '—' }}</dd>
+    </div>
+    <div class="card__row card__row--desktop-only">
+      <dt>52-week low</dt>
+      <dd>{{ (week52Low() | currency:'USD' : 'symbol' : '1.2-2' : 'en-US') ?? '—' }}</dd>
+    </div>
+  </dl>
+</article>

@@ -1,0 +1,26 @@
+<div class="page">
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">Real-time stocks</h1>
+      <p class="page__subtitle">Up to four symbols · {{ feedMode }}</p>
+    </div>
+  </header>
+
+  <section class="board" aria-label="Stock quotes">
+    @for (sym of symbols; track sym) {
+      @let c = snapshot(sym);
+      <app-stock-card
+        [symbol]="sym"
+        [name]="c.quote?.name ?? ''"
+        [currentPrice]="c.quote?.currentPrice ?? null"
+        [dayHigh]="c.quote?.dayHigh ?? null"
+        [dayLow]="c.quote?.dayLow ?? null"
+        [week52High]="c.quote?.week52High ?? null"
+        [week52Low]="c.quote?.week52Low ?? null"
+        [enabled]="c.enabled"
+        [trend]="trend(sym)"
+        (toggled)="toggle(sym)"
+      />
+    }
+  </section>
+</div>
